@@ -14,12 +14,15 @@
   "doctor": {
     "registration": "G-10577",
     "fmfId": "131606",
-    "degrees": null,
+    "degrees": "M.D. (Gynec)",
     "college": null,
     "yearsOfWork": null,
     "deliveries": null,
     "pastHospitals": [],
     "photo": null
   },
+  "otherDoctors": [
+    { "name": { "en": "Dr. Alpa Sheta", "gu": "ડૉ. અલ્પા શેટા", "hi": "डॉ. अल्पा शेटा" }, "degrees": "B.A.M.S." }
+  ],
   "staff": []
 }

@@ -9,18 +9,18 @@ const js = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const schema = () => ({
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Hospital', '@id': D.siteUrl + '#hospital', name: 'Janani Hospital', alternateName: ['જનની હોસ્પિટલ', 'Janani Maternity Hospital'], url: D.siteUrl, telephone: ['+91' + D.phone, '+91' + D.landline.slice(1)], foundingDate: String(D.openSince), medicalSpecialty: ['Obstetric', 'Gynecologic'], hasMap: D.mapsUrl, isAcceptingNewPatients: true,
-      address: { '@type': 'PostalAddress', streetAddress: '107, Sardar Complex, Katargam Main Road, near Anath Ashram', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '395004', addressCountry: 'IN' },
+    { '@type': 'Hospital', '@id': D.siteUrl + '#hospital', name: 'Janani Hospital', alternateName: ['જનની હોસ્પિટલ', 'Janani Maternity Hospital'], url: D.siteUrl, logo: D.siteUrl + 'icon.png', image: D.siteUrl + 'share.jpg', telephone: ['+91' + D.phone, '+91' + D.landline.slice(1)], foundingDate: String(D.openSince), medicalSpecialty: ['Obstetric', 'Gynecologic'], hasMap: D.mapsUrl, isAcceptingNewPatients: true,
+      address: { '@type': 'PostalAddress', streetAddress: '107, First Floor, Sardar Complex, Katargam Main Road, near Anath Ashram', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '395004', addressCountry: 'IN' },
       geo: { '@type': 'GeoCoordinates', latitude: D.geo[0], longitude: D.geo[1] },
       openingHoursSpecification: [['10:00', '13:30'], ['16:30', '19:30']].map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens, closes })).concat({ '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '10:30', closes: '12:30' }) },
-    { '@type': 'Physician', '@id': D.siteUrl + '#doctor', name: 'Dr. Mahesh Sheta', url: D.siteUrl + '#doctor', medicalSpecialty: ['Obstetric', 'Gynecologic'], telephone: '+91' + D.phone, parentOrganization: { '@id': D.siteUrl + '#hospital' },
-      address: { '@type': 'PostalAddress', streetAddress: '107, Sardar Complex, Katargam Main Road', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '395004', addressCountry: 'IN' } }
+    { '@type': 'Physician', '@id': D.siteUrl + '#doctor', name: 'Dr. Mahesh Sheta, ' + D.doctor.degrees, image: D.siteUrl + 'share.jpg', url: D.siteUrl + '#doctor', medicalSpecialty: ['Obstetric', 'Gynecologic'], telephone: '+91' + D.phone, parentOrganization: { '@id': D.siteUrl + '#hospital' },
+      address: { '@type': 'PostalAddress', streetAddress: '107, First Floor, Sardar Complex, Katargam Main Road', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '395004', addressCountry: 'IN' } }
   ]
 });
 
 function page(t) {
   const up = t.path ? '../' : '', d = D.doctor, wa = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(t.waText)}`;
-  const facts = Object.keys(t.facts).map(k => [t.facts[k], k === 'speaks' ? t.speaks : Array.isArray(d[k]) ? d[k].join(', ') : d[k]]).filter(f => f[1]);
+  const facts = ['degrees', 'college', 'yearsOfWork', 'deliveries', 'pastHospitals', 'registration', 'fmfId', 'speaks'].map(k => [t.facts[k], k === 'speaks' ? t.speaks : Array.isArray(d[k]) ? d[k].join(', ') : d[k]]).filter(f => f[1]);
   const urgent = D.emergencyPhone || D.phone;
   const main = D.bookingReady ? [D.bookingUrl, t.book] : [wa, t.waBtn];
   return `<!DOCTYPE html>
@@ -33,9 +33,9 @@ function page(t) {
 <link rel="canonical" href="${D.siteUrl + t.path}">
 ${Object.values(T).map(x => `<link rel="alternate" hreflang="${x.lang}" href="${D.siteUrl + x.path}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${D.siteUrl}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:url" content="${D.siteUrl + t.path}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:url" content="${D.siteUrl + t.path}"><meta property="og:image" content="${D.siteUrl}share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17408f">
-<link rel="icon" href="${up}icon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}icon.png" type="image/png"><link rel="apple-touch-icon" href="${up}icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;800&${t.lang === 'hi' ? 'family=Baloo+2:wght@600;800&family=Mukta' : 'family=Mukta+Vaani'}:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="${up}style.css">
@@ -44,7 +44,7 @@ ${Object.values(T).map(x => `<link rel="alternate" hreflang="${x.lang}" href="${
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="bar"><div class="in">
-  <a class="mark" href="./"><span lang="gu">જનની</span> <b>Hospital</b></a>
+  <a class="mark" href="./"><img src="${up}name.webp" alt="Janani Hospital" width="185" height="48"></a>
   <nav aria-label="Language">${Object.values(T).map(x => `<a href="${up + (x.path || './')}" lang="${x.lang}" hreflang="${x.lang}"${x.lang === t.lang ? ' aria-current="page"' : ''}>${x.label}</a>`).join('')}</nav>
 </div></header>
 <main id="main">
@@ -55,7 +55,7 @@ ${Object.values(T).map(x => `<link rel="alternate" hreflang="${x.lang}" href="${
     <div class="acts"><a class="btn solid" href="${main[0]}">${main[1]}</a><a class="btn" href="tel:+91${D.phone}">${t.call} <span class="num">${spaced(D.phone)}</span></a></div>
     <p class="open" id="open" hidden></p>
   </div>
-  <div class="board" role="img" aria-label="Janani Hospital"><span lang="gu" class="big">જનની</span><span class="small"><i lang="gu">સ્ત્રીરોગ</i> HOSPITAL</span></div>
+  <img class="board" src="${up}board.webp" alt="${t.boardAlt}" width="1239" height="489" fetchpriority="high">
 </div></section>
 
 <section class="in care" id="care">
@@ -66,7 +66,7 @@ ${Object.values(T).map(x => `<link rel="alternate" hreflang="${x.lang}" href="${
 
 <section class="doc" id="doctor"><div class="in">
   ${d.photo ? `<img src="${up + d.photo}" alt="${t.docH}" width="320" height="380">` : ''}
-  <div><h2>${t.docH}</h2><p class="role">${t.docRole}</p></div>
+  <div><h2>${t.docH}</h2><p class="role">${t.docRole}</p>${D.otherDoctors.length ? `<div class="also"><h3>${t.alsoH}</h3>${D.otherDoctors.map(o => `<p><b>${esc(o.name[t.lang])}</b>, ${esc(o.degrees)}</p>`).join('')}</div>` : ''}</div>
   <table>${facts.map(f => `<tr><th scope="row">${f[0]}</th><td>${esc(f[1])}</td></tr>`).join('')}</table>
 </div></section>
 ${D.staff.length ? `<section class="in staff"><h2>${t.staffH}</h2><ul>${D.staff.map(s => `<li><b>${esc(s.name)}</b> ${esc(s.role)}</li>`).join('')}</ul></section>` : ''}
@@ -107,7 +107,7 @@ for (const t of Object.values(T)) {
   fs.mkdirSync(path.join(out, t.path), { recursive: true });
   fs.writeFileSync(path.join(out, t.path, 'index.html'), page(t));
 }
-for (const f of ['style.css', 'site.js', 'icon.svg']) fs.copyFileSync(path.join(__dirname, 'src', f), path.join(out, f));
+for (const f of ['style.css', 'site.js', 'img/icon.png', 'img/name.webp', 'img/board.webp', 'img/share.jpg']) fs.copyFileSync(path.join(__dirname, 'src', f), path.join(out, path.basename(f)));
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(T).map(t => `<url><loc>${D.siteUrl + t.path}</loc></url>`).join('')}</urlset>\n`);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 console.log('Website made in docs/:', Object.values(T).map(t => '/' + t.path).join('  '));
