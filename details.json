@@ -1,0 +1,25 @@
+{
+  "_read_me": "Change hospital facts only here, then run: node build.js. Anything left null or empty stays hidden on the website.",
+  "siteUrl": "https://ayushsheta2005.github.io/janani-hospital/",
+  "phone": "9825107017",
+  "landline": "02613180181",
+  "emergencyPhone": null,
+  "whatsapp": "919825107017",
+  "bookingReady": false,
+  "bookingUrl": "https://script.google.com/macros/s/AKfycbwhJTi9iM7OVDnxLNxhHia08Qa6CcUJfj6XzCCSHVxUKwmoTwA8W43s4_lgqIcKsJH3/exec",
+  "mapsUrl": "https://www.google.com/maps?cid=14831994099038092972",
+  "reviewUrl": "https://g.page/r/Caz-2r8M1NXNEBM/review",
+  "geo": [21.2170069, 72.8304593],
+  "openSince": 2003,
+  "doctor": {
+    "registration": "G-10577",
+    "fmfId": "131606",
+    "degrees": null,
+    "college": null,
+    "yearsOfWork": null,
+    "deliveries": null,
+    "pastHospitals": [],
+    "photo": null
+  },
+  "staff": []
+}
