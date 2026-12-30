@@ -9,7 +9,7 @@ const js = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const schema = () => ({
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Hospital', '@id': D.siteUrl + '#hospital', name: 'Janani Hospital', alternateName: ['જનની હોસ્પિટલ', 'Janani Maternity Hospital'], url: D.siteUrl, logo: D.siteUrl + 'icon.png', image: D.siteUrl + 'share.jpg', telephone: ['+91' + D.phone, '+91' + D.landline.slice(1)], foundingDate: String(D.openSince), medicalSpecialty: ['Obstetric', 'Gynecologic'], hasMap: D.mapsUrl, isAcceptingNewPatients: true,
+    { '@type': 'Hospital', '@id': D.siteUrl + '#hospital', name: 'Janani Hospital', alternateName: ['જનની હોસ્પિટલ', 'Janani Maternity Hospital', 'Janani Hospital & IVF center'], url: D.siteUrl, logo: D.siteUrl + 'icon.png', image: D.siteUrl + 'share.jpg', telephone: ['+91' + D.phone, '+91' + D.landline.slice(1)], foundingDate: String(D.openSince), medicalSpecialty: ['Obstetric', 'Gynecologic'], hasMap: D.mapsUrl, isAcceptingNewPatients: true,
       address: { '@type': 'PostalAddress', streetAddress: '107, First Floor, Sardar Complex, Katargam Main Road, near Anath Ashram', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '395004', addressCountry: 'IN' },
       geo: { '@type': 'GeoCoordinates', latitude: D.geo[0], longitude: D.geo[1] },
       openingHoursSpecification: [['10:00', '13:30'], ['16:30', '19:30']].map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens, closes })).concat({ '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '10:30', closes: '12:30' }) },
