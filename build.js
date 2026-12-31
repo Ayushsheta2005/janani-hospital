@@ -90,7 +90,7 @@ ${D.staff.length ? `<section class="in staff"><h2>${t.staffH}</h2><ul>${D.staff.
   </div>
 </section>
 </main>
-<footer><div class="in"><a href="${D.reviewUrl}">${t.reviews}</a><p>${t.foot}</p></div></footer>
+<footer><div class="in"><p>${t.foot}</p></div></footer>
 <div class="dock">${D.bookingReady ? `<a href="${D.bookingUrl}">${t.book}</a>` : ''}<a href="${wa}">${t.whatsapp}</a><a href="tel:+91${D.phone}">${t.call}</a></div>
 <script>
 const S=${js({ days: t.days, due: { bad: t.due.bad, due: t.due.due, now: t.due.now, nt: t.due.nt, an: t.due.an, gl: t.due.gl, note: t.due.note }, lang: t.lang })};
